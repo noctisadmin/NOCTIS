@@ -1,12 +1,14 @@
-
 const form = document.getElementById('loginForm');
 const error = document.querySelector('.main');
 const loginInput = document.querySelector('.login');
 const passwordInput = document.querySelector('.password');
-const eyeBtn = document.querySelector('.eye');
 const submitBtn = form.querySelector('button[type="submit"]');
 
 let timer = null;
+
+// 1. Подставляем сохранённые логин и пароль при загрузке страницы
+loginInput.value = localStorage.getItem('savedLogin') || '';
+passwordInput.value = localStorage.getItem('savedPassword') || '';
 
 form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -18,6 +20,10 @@ form.addEventListener('submit', function (e) {
     clearTimeout(timer);
 
     if (!login || !password) return;
+
+    // 2. Сохраняем логин и пароль
+    localStorage.setItem('savedLogin', login);
+    localStorage.setItem('savedPassword', password);
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Вход...';
